@@ -12,10 +12,13 @@
     "start": "node scripts/serve.mjs",
     "serve:detached": "node scripts/start-server.mjs",
     "format": "prettier --write src tests scripts",
-    "format:check": "prettier --check src tests scripts"
+    "format:check": "prettier --check src tests scripts",
+    "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
     "@types/node": "^24.10.0",
+    "@vitest/coverage-istanbul": "5.1.0",
+    "jsdom": "31.0.1",
     "prettier": "^3.8.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.4",
