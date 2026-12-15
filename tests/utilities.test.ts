@@ -133,3 +133,14 @@ it('migrates a genuine browser-played v1 city with exact economic/service report
   expect(analyze(c).population).toBe(expected.population);
   expect(c.cash).toBeGreaterThan(raw.cash);
 });
+
+it('a utility purchase with insufficient funds leaves both tile and cash unchanged', () => {
+  const c = createCity();
+  c.cash = 2;
+  const before = serialize(c);
+  const result = layUtility(c, 5, 5, 'wire');
+  expect(result.ok).toBe(false);
+  expect(result.message).toMatch(/Need \$/);
+  expect(removeUtility(c, -1, 5, 'wire')).toBe(false);
+  expect(serialize(c)).toBe(before);
+});

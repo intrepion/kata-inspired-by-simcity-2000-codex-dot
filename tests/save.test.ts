@@ -113,3 +113,15 @@ it('loads the independent browser-played exported city without changing its fina
   expect(city.won).toBe(true);
   expect(city.speed).toBe(0);
 });
+
+it('rejects utility lines on protected terrain and invalid individual monthly records', () => {
+  const river = createCity();
+  const blocked = river.tiles.find((t) => t.terrain === 'river')!;
+  blocked.pipe = true;
+  expect(() => deserialize(serialize(river))).toThrow();
+  const history = createCity();
+  tick(history);
+  const raw = JSON.parse(serialize(history));
+  raw.history[0].pop = -1;
+  expect(() => deserialize(JSON.stringify(raw))).toThrow();
+});
